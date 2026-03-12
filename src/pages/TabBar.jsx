@@ -1,92 +1,18 @@
+import React from "react";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { StyleSheet, View } from "react-native";
 
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+// telas
+import HomeScreen from "./home1";
+import AlarmScreen from "./alameScreen";
+import GeoScreen from "./geolocation";
+import PromoScreen from "./promoTela";
 
-// Importação das telas
-import HomeScreen from './home1';
-import AlarmScreen from './alameScreen';
-import GeoScreen from './geolocation';
-import PromoScreen from './promoTela';
-
-// Importando Botões:
-import ButtonHome from '../components/ButtonHome';
-import ButtonAlarm from '../components/ButtonAlarm';
-import ButtonPromo from '../components/ButtonPromo';
-import ButtonGeo from '../components/ButtonGeo';
-
-const Tab = createBottomTabNavigator();
-
-export default function HomeWithTabs() {
-  return (
-    <Tab.Navigator
-      screenOptions={{
-        tabBarStyle: {
-          backgroundColor: '#89EBF6',
-          borderTopColor: 'transparent',
-          height: 90,
-          paddingBottom: 5,  // Ajustando o padding inferior
-          paddingTop: -8,     // Ajustando o padding superior
-        },
-      }}
-    >
-      <Tab.Screen
-        name='Tela Inicial'
-        component={HomeScreen}
-        options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonHome size={size} focused={focused} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name='Alarme'
-        component={AlarmScreen}
-        options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonAlarm size={size} focused={focused} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name='Geolocalização'
-        component={GeoScreen}
-        options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonGeo size={size} focused={focused} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name='Promoções'
-        component={PromoScreen}
-        options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonPromo size={size} focused={focused} />
-          ),
-        }}
-      />
-    </Tab.Navigator>
-  );
-}
-
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
-// Importação das telas
-import HomeScreen from './home1';
-import AlarmScreen from './alameScreen';
-import GeoScreen from './geolocation';
-import PromoScreen from './promoTela';
-
-// Importando Botões:
-import ButtonHome from '../components/ButtonHome';
-import ButtonAlarm from '../components/ButtonAlarm';
-import ButtonPromo from '../components/ButtonPromo';
-import ButtonGeo from '../components/ButtonGeo';
+// botões
+import ButtonHome from "../components/ButtonHome";
+import ButtonAlarm from "../components/ButtonAlarm";
+import ButtonGeo from "../components/ButtonGeo";
+import ButtonPromo from "../components/ButtonPromo";
 
 const Tab = createBottomTabNavigator();
 
@@ -94,52 +20,55 @@ export default function HomeWithTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarStyle: {
-          backgroundColor: '#89EBF6',
-          borderTopColor: 'transparent',
-          height: 90,
-          paddingBottom: 5,  // Ajustando o padding inferior
-          paddingTop: -8,     // Ajustando o padding superior
-        },
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarStyle: styles.tabBar,
       }}
     >
       <Tab.Screen
-        name='Tela Inicial'
+        name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonHome size={size} focused={focused} />
+          tabBarIcon: ({ focused }) => (
+            <View style={styles.iconWrapper}>
+              <ButtonHome focused={focused} />
+            </View>
           ),
         }}
       />
+
       <Tab.Screen
-        name='Alarme'
+        name="Alarm"
         component={AlarmScreen}
         options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonAlarm size={size} focused={focused} />
+          tabBarIcon: ({ focused }) => (
+            <View style={styles.iconWrapper}>
+              <ButtonAlarm focused={focused} />
+            </View>
           ),
         }}
       />
+
       <Tab.Screen
-        name='Geolocalização'
+        name="Geo"
         component={GeoScreen}
         options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonGeo size={size} focused={focused} />
+          tabBarIcon: ({ focused }) => (
+            <View style={styles.iconWrapper}>
+              <ButtonGeo focused={focused} />
+            </View>
           ),
         }}
       />
+
       <Tab.Screen
-        name='Promoções'
+        name="Promo"
         component={PromoScreen}
         options={{
-          tabBarLabel: '',
-          tabBarIcon: ({ focused, size }) => (
-            <ButtonPromo size={size} focused={focused} />
+          tabBarIcon: ({ focused }) => (
+            <View style={styles.iconWrapper}>
+              <ButtonPromo focused={focused} />
+            </View>
           ),
         }}
       />
@@ -147,3 +76,34 @@ export default function HomeWithTabs() {
   );
 }
 
+const styles = StyleSheet.create({
+
+  tabBar: {
+    position: "absolute",
+    bottom: 25,
+    left: 20,
+    right: 20,
+
+    height: 70,
+
+    backgroundColor: "#89EBF6",
+
+    borderRadius: 40,
+
+    borderTopWidth: 0,
+
+    elevation: 10,
+
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+  },
+
+  iconWrapper: {
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: -30, // faz os botões ficarem metade fora da tab
+  },
+
+});

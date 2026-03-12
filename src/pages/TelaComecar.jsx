@@ -1,215 +1,189 @@
-
-import React from "react";
-import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
+import React, { useEffect, useRef } from "react";
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  Animated
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
 export default function DashboardScreen({ navigation }) {
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const scaleAnim = useRef(new Animated.Value(0.8)).current;
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+
+    // animação do logo
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 1200,
+        useNativeDriver: true
+      }),
+      Animated.spring(scaleAnim, {
+        toValue: 1,
+        friction: 5,
+        useNativeDriver: true
+      })
+    ]).start();
+
+    // animação pulse no botão
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1.05,
+          duration: 800,
+          useNativeDriver: true
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 800,
+          useNativeDriver: true
+        })
+      ])
+    ).start();
+
+  }, []);
+
   return (
-    <View style={styles.container}>
-      {/* Barras estilizadas no topo */}
-      <View style={styles.topBarLight} />
-      <View style={styles.topBarDark} />
 
-      {/* Logo principal */}
-      <Image source={require("../assets/imediclogo.png")} style={styles.logo} />
+    <LinearGradient
+      colors={["#FFF6EE", "#E6FAFF"]}
+      style={styles.container}
+    >
 
-      {/* Nome da Aplicação */}
-      <Text style={styles.appName}>i-medic.</Text>
+      {/* formas decorativas */}
+      <View style={styles.shapeLight} />
+      <View style={styles.shapeDark} />
 
-      {/* Botão Começar com Gradiente */}
-      <TouchableOpacity onPress={() => navigation.navigate("Login")} activeOpacity={0.7}>
-        <LinearGradient
-          colors={["#006B9C", "#09B2FF", "#006B9C"]}
-          locations={[0.16, 0.49, 0.83]} // Parâmetro "locations" reflete as paradas do Figma
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.button}
+      {/* logo animado */}
+      <Animated.View
+        style={{
+          opacity: fadeAnim,
+          transform: [{ scale: scaleAnim }]
+        }}
+      >
+        <Image
+          source={require("../assets/imediclogo.png")}
+          style={styles.logo}
+        />
+      </Animated.View>
+
+      {/* nome app */}
+      <Text style={styles.appName}>i-medic</Text>
+
+      <Text style={styles.subtitle}>
+        Seu assistente inteligente de medicamentos
+      </Text>
+
+      {/* botão animado */}
+      <Animated.View
+        style={{
+          transform: [{ scale: pulseAnim }]
+        }}
+      >
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => navigation.navigate("Login")}
         >
-          <Text style={styles.buttonText}>Começar</Text>
-        </LinearGradient>
-      </TouchableOpacity>
+          <LinearGradient
+            colors={["#006B9C", "#09B2FF"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.button}
+          >
+            <Text style={styles.buttonText}>Começar</Text>
+          </LinearGradient>
+        </TouchableOpacity>
+      </Animated.View>
 
-      {/* Logo do rodapé */}
-      <Image source={require("../assets/logoTechFlint.png")} style={styles.footerLogo} />
-    </View>
+      {/* logo rodapé */}
+      <Image
+        source={require("../assets/logoTechFlint.png")}
+        style={styles.footerLogo}
+      />
+
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    backgroundColor: "#FFF6EE",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "center"
   },
-  topBarLight: {
+
+  shapeLight: {
     position: "absolute",
-    top: 71+50,
-    left: -10,
-    width: 209,
-    height: 27,
+    top: 120,
+    left: -40,
+    width: 240,
+    height: 60,
     backgroundColor: "#89EBF6",
-    borderRadius: 14,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
+    borderRadius: 40,
+    opacity: 0.7
   },
-  topBarDark: {
+
+  shapeDark: {
     position: "absolute",
-    top: 136+50,
-    right: -10,
-    width: 147,
-    height: 27,
+    top: 200,
+    right: -40,
+    width: 200,
+    height: 60,
     backgroundColor: "#1C6789",
-    borderRadius: 14,
-    elevation: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.9,
-    shadowRadius: 5,
+    borderRadius: 40,
+    opacity: 0.9
   },
+
   logo: {
-    width: 120,
-    height: 120,
-    marginBottom: 10,
+    width: 160,
+    height: 160,
+    marginBottom: 10
   },
+
   appName: {
-    fontSize: 32,
+    fontSize: 36,
     fontWeight: "bold",
-    color: "#006B9B",
-    marginBottom: 140,
+    color: "#006B9B"
   },
+
+  subtitle: {
+    fontSize: 14,
+    color: "#4A6A78",
+    marginBottom: 80
+  },
+
   button: {
-    paddingVertical: 12,
-    paddingHorizontal: 60,
-    borderRadius: 14,
-    elevation: 6,
+    paddingVertical: 14,
+    paddingHorizontal: 90,
+    borderRadius: 30,
+
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+
+    elevation: 8
   },
+
   buttonText: {
     color: "#FFF",
-    fontSize: 20,
-    fontWeight: "bold",
-    textAlign: "center",
+    fontSize: 18,
+    fontWeight: "bold"
   },
+
   footerLogo: {
-    width: 40+10,
-    height: 65+10,
+    width: 55,
+    height: 75,
     position: "absolute",
     bottom: 40,
-  },
+    opacity: 0.8
+  }
+
 });
-
-
-import React from "react";
-import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-
-export default function DashboardScreen({ navigation }) {
-  return (
-    <View style={styles.container}>
-      {/* Barras estilizadas no topo */}
-      <View style={styles.topBarLight} />
-      <View style={styles.topBarDark} />
-
-      {/* Logo principal */}
-      <Image source={require("../assets/imediclogo.png")} style={styles.logo} />
-
-      {/* Nome da Aplicação */}
-      <Text style={styles.appName}>i-medic.</Text>
-
-      {/* Botão Começar com Gradiente */}
-      <TouchableOpacity onPress={() => navigation.navigate("Login")} activeOpacity={0.7}>
-        <LinearGradient
-          colors={["#006B9C", "#09B2FF", "#006B9C"]}
-          locations={[0.16, 0.49, 0.83]} // Parâmetro "locations" reflete as paradas do Figma
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.button}
-        >
-          <Text style={styles.buttonText}>Começar</Text>
-        </LinearGradient>
-      </TouchableOpacity>
-
-      {/* Logo do rodapé */}
-      <Image source={require("../assets/logoTechFlint.png")} style={styles.footerLogo} />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#FFF6EE",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  topBarLight: {
-    position: "absolute",
-    top: 71+50,
-    left: -10,
-    width: 209,
-    height: 27,
-    backgroundColor: "#89EBF6",
-    borderRadius: 14,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
-  },
-  topBarDark: {
-    position: "absolute",
-    top: 136+50,
-    right: -10,
-    width: 147,
-    height: 27,
-    backgroundColor: "#1C6789",
-    borderRadius: 14,
-    elevation: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.9,
-    shadowRadius: 5,
-  },
-  logo: {
-    width: 120,
-    height: 120,
-    marginBottom: 10,
-  },
-  appName: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: "#006B9B",
-    marginBottom: 140,
-  },
-  button: {
-    paddingVertical: 12,
-    paddingHorizontal: 60,
-    borderRadius: 14,
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
-  },
-  buttonText: {
-    color: "#FFF",
-    fontSize: 20,
-    fontWeight: "bold",
-    textAlign: "center",
-  },
-  footerLogo: {
-    width: 40+10,
-    height: 65+10,
-    position: "absolute",
-    bottom: 40,
-  },
-});
-
-

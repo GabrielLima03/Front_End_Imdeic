@@ -2,34 +2,34 @@ import React from "react";
 import { View, StyleSheet } from "react-native";
 import { Entypo } from "@expo/vector-icons";
 
-export default function ButtonGeo({ size = 24, focused }) {
+export default function ButtonGeo({ focused }) {
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          backgroundColor: focused ? "#FFFFFF" : "#DEDEDE",
-          borderColor: "#4682B4",
-          borderWidth: 2,
-        },
-      ]}
-    >
-      <Entypo
-        name="map"
-        size={size}
-        color={focused ? "#4682B4" : "#4169E1"}
-      />
+    <View style={[styles.button, focused && styles.focused]}>
+      <Entypo name="map" size={26} color={focused ? "#4682B4" : "#4169E1"} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+
+  button: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    alignItems: "center",
+
+    backgroundColor: "#DEDEDE",
+
     justifyContent: "center",
-    marginBottom: 20,
+    alignItems: "center",
+
+    borderWidth: 2,
+    borderColor: "#4682B4",
+
+    elevation: 6,
   },
+
+  focused: {
+    backgroundColor: "#FFFFFF",
+  }
+
 });

@@ -2,34 +2,34 @@ import React from "react";
 import { View, StyleSheet } from "react-native";
 import { Entypo } from "@expo/vector-icons";
 
-export default function ButtonAlarm({ size, focused }) {
+export default function ButtonAlarm({ focused }) {
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          backgroundColor: focused ? "#FFFFFF" : "#DEDEDE",
-          borderWidth: 2,
-          borderColor: "#4682B4",
-        },
-      ]}
-    >
-      <Entypo
-        name="clock"
-        size={size}
-        color={focused ? "#4682B4" : "#4169E1"}
-      />
+    <View style={[styles.button, focused && styles.focused]}>
+      <Entypo name="clock" size={26} color={focused ? "#4682B4" : "#4169E1"} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+
+  button: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    alignItems: "center",
+
+    backgroundColor: "#DEDEDE",
+
     justifyContent: "center",
-    marginBottom: 20,
+    alignItems: "center",
+
+    borderWidth: 2,
+    borderColor: "#4682B4",
+
+    elevation: 6,
   },
+
+  focused: {
+    backgroundColor: "#FFFFFF",
+  }
+
 });
